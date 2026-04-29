@@ -2,15 +2,30 @@ import { useState } from "react";
 
 function Form(props) {
   const [name, setName] = useState("");
+  const [error, setError] = useState("");
 
   function handleChange(e) {
     setName(e.target.value);
+
+    // убираем ошибку при вводе
+    if (error) {
+      setError("");
+    }
   }
 
   function handleSubmit(e) {
     e.preventDefault();
-    props.addTask(name);
+
+    const trimmedName = name.trim();
+
+    if (trimmedName === "") {
+      setError("Нельзя оставить поле пустым");
+      return;
+    }
+
+    props.addTask(trimmedName);
     setName("");
+    setError("");
   }
 
   return (
@@ -30,6 +45,9 @@ function Form(props) {
         value={name}
         onChange={handleChange}
       />
+
+      {/* сообщение об ошибке */}
+      {error && <p className="error">{error}</p>}
 
       <button type="submit" className="btn btn__primary btn__lg">
         Add
