@@ -15,7 +15,7 @@ function App(props) {
   // 👇 загружаем из localStorage при старте
   const [tasks, setTasks] = useState(() => {
     const saved = localStorage.getItem("tasks");
-    return saved ? JSON.parse(saved) : props.tasks;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [filter, setFilter] = useState("All");
